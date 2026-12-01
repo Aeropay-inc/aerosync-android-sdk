@@ -41,6 +41,7 @@ Nothing else is needed in your manifest. The SDK registers its return deeplink
 `FragmentActivity`, `ComponentActivity` or a `Fragment`. Create the `Widget` as a field
 (or in `onCreate`), not in a click handler. This is what lets `onSuccess` / `onClose`
 reach your screen even if Android killed your app while the user was in their bank app.
+In that case the widget starts again and the user repeats the bank login.
 
 **2. Open it** with a `WidgetConfiguration`.
 
@@ -109,8 +110,9 @@ Inside `object : EventListener { }`, `this` is the listener; use `this@YourActiv
 
 # 3. Migrating from 2.x
 
-3.0.0 moves the widget to the Activity Result API, so the result survives Android
-killing your app during the bank login. Changes:
+3.0.0 moves the widget to the Activity Result API, so `onSuccess` / `onClose` still reach
+your screen if Android kills your app during the bank login. In that case the widget
+starts again and the user repeats the bank login. Changes:
 
 1. Your screen must be an `AppCompatActivity` / `FragmentActivity` / `ComponentActivity` or a `Fragment`.
 2. Create `Widget(this, this)` as a field or in `onCreate`, not in your click handler.
